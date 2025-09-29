@@ -1,0 +1,40 @@
+---
+- name: Configure proxy servers
+  hosts: proxy
+  become: true
+  tasks:
+    - name: Install Apache
+      yum:
+        name: httpd
+        state: present
+    
+    - name: Start and enable Apache
+      systemd:
+        name: httpd
+        state: started
+        enabled: yes
+    
+    - name: Create index page
+      copy:
+        content: "<h1>Proxy Server {{ inventory_hostname }}</h1>"
+        dest: /var/www/html/index.html
+
+- name: Configure backend servers
+  hosts: backend
+  become: true
+  tasks:
+    - name: Install Apache
+      yum:
+        name: httpd
+        state: present
+    
+    - name: Start and enable Apache
+      systemd:
+        name: httpd
+        state: started
+        enabled: yes
+    
+    - name: Create index page
+      copy:
+        content: "<h1>Backend Server {{ inventory_hostname }}</h1>"
+        dest: /var/www/html/index.html
