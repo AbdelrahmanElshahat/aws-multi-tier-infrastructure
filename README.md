@@ -136,15 +136,15 @@ multi-tier-app/
 1. **📥 Clone the repository**
 
    ```bash
-   git clone <repository-url>
-   cd multi-tier-app
+   git clone https://github.com/AbdelrahmanElshahat/aws-multi-tier-infrastructure.git
+   cd aws-multi-tier-infrastructure
    ```
 
 2. **🪣 Create S3 bucket for remote state**
 
-   ```bash
+```bash
    aws s3 mb s3://multi-tier-app-terraform-state-bucket-12345 --region us-east-1
-   ```
+```
 
 3. **⚙️ Configure variables**
 
@@ -267,6 +267,7 @@ s3_bucket_name = "multi-tier-app-dev-logs"
 ### 🔗 Connection Architecture
 
 ```
+
 Your Machine → Ansible → SSH Tunnel → Target Instance
 
 For Proxy (Direct):
@@ -290,7 +291,7 @@ Ansible ──SSH──> Bastion Host ──SSH──> Backend Instance (Private
 ```ini
 # In inventory file
 [backend:vars]
-ansible_ssh_common_args=-o ProxyCommand="ssh -W %h:%p -q ec2-user@BASTION_IP -i ../iti-key.pem"
+ansible_ssh_common_args=-o ProxyCommand="ssh -W %h:%p -q ec2-user@BASTION_IP -i ../multi-tier-app.pem"
 ```
 
 **What this does:**
